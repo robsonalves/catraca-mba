@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h2>Entrar</h2>
+  <% if (error) { %><div class="msg error"><%= error %></div><% } %>
+  <form method="post" action="/login">
+    <label>E-mail</label>
+    <input name="email" type="email" value="<%= values.email || '' %>" required />
+    <label>Senha</label>
+    <input name="password" type="password" required />
+    <div style="margin-top:12px"><button type="submit">Entrar</button></div>
+  </form>
+  <p class="muted">Nao tem conta? <a href="/register">Criar conta de participante</a></p>
+</div>
+<%- include('../partials/footer') %>

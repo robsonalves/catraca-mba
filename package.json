@@ -1,0 +1,27 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "description": "Catraca - venda de ingressos para eventos pequenos (MVP em modo agente)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node scripts/seed.js",
+    "lint": "node scripts/lint.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "gates": "npm run lint && npm run migrate && npm run test"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "ejs": "3.1.10",
+    "express": "4.21.2",
+    "express-session": "1.18.1",
+    "pg": "8.13.1"
+  },
+  "license": "MIT"
+}

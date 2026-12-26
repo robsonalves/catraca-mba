@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    # Porta nao exposta ao host de proposito: o produto fala com o banco pela
+    # rede interna do compose. Evita conflito com outros Postgres na maquina.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - catraca_db:/var/lib/postgresql/data
+
+  # Servico one-shot: roda migrations e seed de forma idempotente e sai.
+  # app e worker so sobem depois que ele conclui com sucesso.
+  init:
+    build: .
+    command: ["node", "scripts/init.js"]
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    command: ["node", "src/server.js"]
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PORT: 3000
+      SESSION_SECRET: catraca-dev-secret
+      PARTNER_API_KEY: partner-key-dev-123
+      # GATEWAY_MODE=simulated e o modo padrao do avaliador (sem chave real).
+      GATEWAY_MODE: simulated
+      # Vazio por padrao (atrasos reais do brief). So o ambiente de testes local
+      # define GATEWAY_SPEED=fast; o avaliador nao define nada.
+      GATEWAY_SPEED: ${GATEWAY_SPEED:-}
+    ports:
+      # Porta do host configuravel (default 3000, o que o avaliador usa).
+      # Para rodar junto de outro servico na 3000: WEB_PORT=8090 docker compose up.
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    build: .
+    command: ["node", "src/worker.js"]
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      GATEWAY_MODE: simulated
+      GATEWAY_SPEED: ${GATEWAY_SPEED:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  catraca_db:

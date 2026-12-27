@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div style="display:flex; align-items:center;">
+  <h2 style="margin-right:auto">Meus eventos</h2>
+  <a href="/organizer/events/new"><button type="button">Novo evento</button></a>
+</div>
+<% if (events.length === 0) { %>
+  <div class="card muted">Voce ainda nao criou eventos.</div>
+<% } else { %>
+  <div class="card">
+    <table>
+      <thead><tr><th>Evento</th><th>Data</th><th>Situacao</th><th></th></tr></thead>
+      <tbody>
+        <% events.forEach(function(e) { %>
+          <tr>
+            <td><%= e.name %></td>
+            <td><%= formatDateTime(e.starts_at) %></td>
+            <td>
+              <% if (e.cancelled) { %><span class="pill">cancelado</span>
+              <% } else { %><span class="pill"><%= e.status === 'published' ? 'publicado' : 'rascunho' %></span><% } %>
+            </td>
+            <td><a href="/organizer/events/<%= e.id %>">Gerir</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

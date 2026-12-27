@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <div style="display:flex; align-items:center;">
+    <h2 style="margin-right:auto"><%= event.name %></h2>
+    <% if (event.cancelled) { %><span class="pill">cancelado</span>
+    <% } else { %><span class="pill"><%= event.status === 'published' ? 'publicado' : 'rascunho' %></span><% } %>
+  </div>
+  <p class="muted"><%= formatDateTime(event.starts_at) %> &middot; <%= event.location %> &middot; <%= money(event.price_cents) %></p>
+  <p class="muted">Pagina de gestao: <code>/organizer/events/<%= event.id %></code></p>
+
+  <% if (flash) { %><div class="msg ok"><%= flash %></div><% } %>
+  <% if (typeof opError !== 'undefined' && opError) { %><div class="msg error"><%= opError %></div><% } %>
+
+  <div style="display:flex; gap:10px; margin-top:8px;">
+    <% if (!event.cancelled && event.status === 'draft') { %>
+      <form method="post" action="/organizer/events/<%= event.id %>/publish" style="margin:0">
+        <button type="submit">Publicar</button>
+      </form>
+    <% } %>
+    <% if (!event.cancelled && event.status === 'published') { %>
+      <form method="post" action="/organizer/events/<%= event.id %>/cancel" style="margin:0"
+            onsubmit="return confirm('Cancelar o evento? Essa acao e irreversivel.');">
+        <button class="danger" type="submit">Cancelar evento</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Painel</h3>
+  <div class="grid">
+    <div class="stat"><div class="muted">Confirmados</div><div class="n"><%= panel.confirmed %></div></div>
+    <div class="stat"><div class="muted">Pendentes</div><div class="n"><%= panel.pending %></div></div>
+    <div class="stat"><div class="muted">Check-ins</div><div class="n"><%= panel.checkins %></div></div>
+    <div class="stat"><div class="muted">Vagas disponiveis</div><div class="n"><%= panel.availableSeats %></div></div>
+    <div class="stat"><div class="muted">Receita</div><div class="n"><%= money(panel.revenueCents) %></div></div>
+    <div class="stat"><div class="muted">Estornados</div><div class="n"><%= panel.refunded %></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Check-in</h3>
+  <% if (event.cancelled) { %>
+    <div class="msg info">Evento cancelado</div>
+  <% } %>
+  <% if (typeof checkinResult !== 'undefined' && checkinResult) { %>
+    <div class="msg <%= checkinResult.allowed ? 'ok' : 'info' %>"><%= checkinResult.message %></div>
+  <% } %>
+  <form method="post" action="/organizer/events/<%= event.id %>/checkin">
+    <label>Codigo do ingresso</label>
+    <input name="code" placeholder="K7Q2M9XA" required />
+    <div style="margin-top:12px"><button type="submit">Validar entrada</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Editar evento</h3>
+  <% if (event.cancelled) { %>
+    <div class="msg info">Evento cancelado nao pode ser editado.</div>
+  <% } else { %>
+    <% if (typeof editError !== 'undefined' && editError) { %><div class="msg error"><%= editError %></div><% } %>
+    <form method="post" action="/organizer/events/<%= event.id %>">
+      <label>Nome</label>
+      <input name="name" value="<%= event.name %>" required />
+      <label>Data e hora de inicio</label>
+      <input name="startsAt" type="datetime-local" value="<%= toDateTimeLocal(event.starts_at) %>" required />
+      <label>Local</label>
+      <input name="location" value="<%= event.location %>" required />
+      <label>Lotacao</label>
+      <input name="capacity" type="number" min="1" value="<%= event.capacity %>" required />
+      <label>Preco (R$)</label>
+      <input name="price" inputmode="decimal" value="<%= (event.price_cents / 100).toFixed(2).replace('.', ',') %>" required />
+      <div style="margin-top:12px"><button type="submit">Salvar</button></div>
+    </form>
+  <% } %>
+</div>
+
+<p><a href="/organizer">&larr; Meus eventos</a></p>
+<%- include('../partials/footer') %>

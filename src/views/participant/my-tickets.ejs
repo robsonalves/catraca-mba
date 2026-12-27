@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h2>Meus ingressos</h2>
+<% if (tickets.length === 0) { %>
+  <div class="card muted">Voce ainda nao comprou ingressos. <a href="/">Ver a vitrine</a>.</div>
+<% } else { %>
+  <div class="card">
+    <table>
+      <thead><tr><th>Evento</th><th>Status</th><th>Codigo</th></tr></thead>
+      <tbody>
+        <% tickets.forEach(function(t) { %>
+          <tr>
+            <td><%= t.event_name %></td>
+            <td><span class="pill"><%= statusLabel(t.status) %></span></td>
+            <td><code><%= t.code %></code></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <p class="muted">Recarregue a pagina para ver o status atualizado.</p>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h2>Vitrine de eventos</h2>
+<% if (events.length === 0) { %>
+  <div class="card muted">Nenhum evento a venda no momento.</div>
+<% } else { %>
+  <% events.forEach(function(e) { %>
+    <div class="card">
+      <h3><a href="/events/<%= e.id %>"><%= e.name %></a></h3>
+      <p class="muted"><%= formatDateTime(e.starts_at) %> &middot; <%= e.location %></p>
+      <p><strong><%= money(e.price_cents) %></strong>
+        &middot;
+        <% if (e.available > 0) { %>
+          <span class="pill"><%= e.available %> vaga(s)</span>
+        <% } else { %>
+          <span class="pill">Ingressos esgotados</span>
+        <% } %>
+      </p>
+    </div>
+  <% }) %>
+<% } %>
+<%- include('../partials/footer') %>

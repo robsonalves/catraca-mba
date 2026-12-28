@@ -1,0 +1,63 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-28",
+  "mainCommitEvaluated": "95a8556",
+  "features": [
+    {
+      "id": "F1",
+      "name": "Fundacao & Harness",
+      "wave": 1,
+      "status": "concluido",
+      "branch": "feature/f1-foundation",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/1",
+      "latestReport": "docs/features/F1-foundation/reports/eval-01-2026-12-28.md"
+    },
+    {
+      "id": "F2",
+      "name": "Gestao de Eventos",
+      "wave": 2,
+      "status": "concluido",
+      "branch": "feature/f2-event-management",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/2",
+      "latestReport": "docs/features/F2-event-management/reports/eval-01-2026-12-28.md"
+    },
+    {
+      "id": "F3",
+      "name": "Motor de Compra & Gateway",
+      "wave": 2,
+      "status": "concluido",
+      "branch": "feature/f3-purchase-core",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/3",
+      "latestReport": "docs/features/F3-purchase-core/reports/eval-01-2026-12-28.md"
+    },
+    {
+      "id": "F4",
+      "name": "Vitrine & Meus Ingressos",
+      "wave": 3,
+      "status": "concluido",
+      "branch": "feature/f4-storefront",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/4",
+      "latestReport": "docs/features/F4-storefront/reports/eval-01-2026-12-28.md"
+    },
+    {
+      "id": "F5",
+      "name": "API de Parceiros",
+      "wave": 3,
+      "status": "concluido",
+      "branch": "feature/f5-partner-api",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/5",
+      "latestReport": "docs/features/F5-partner-api/reports/eval-01-2026-12-28.md"
+    },
+    {
+      "id": "F6",
+      "name": "Check-in & Painel",
+      "wave": 4,
+      "status": "concluido",
+      "branch": "feature/f6-checkin-panel",
+      "pr": "https://github.com/robsonalves/catraca-mba/pull/6",
+      "latestReport": "docs/features/F6-checkin-panel/reports/eval-01-2026-12-28.md"
+    }
+  ],
+  "parallelWaves": [2, 3],
+  "gates": "lint + migrate + testes (node:test) — passam na main"
+}

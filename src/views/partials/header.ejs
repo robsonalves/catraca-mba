@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catraca</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f1115; color: #e8eaed; }
+    header { background: #171a21; padding: 12px 20px; display: flex; gap: 16px; align-items: center; border-bottom: 1px solid #2a2f3a; }
+    header a { color: #e8eaed; text-decoration: none; }
+    header .brand { font-weight: 700; font-size: 18px; color: #f5c451; }
+    header nav { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #171a21; border: 1px solid #2a2f3a; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; margin: 8px 0 4px; font-size: 14px; color: #aeb4c0; }
+    input, button { font-size: 15px; padding: 8px 10px; border-radius: 6px; border: 1px solid #2a2f3a; background: #0f1115; color: #e8eaed; }
+    button { background: #f5c451; color: #10131a; border: none; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #2a2f3a; color: #e8eaed; }
+    button.danger { background: #d9534f; color: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2a2f3a; font-size: 14px; }
+    .msg { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .msg.error { background: #3a1f22; color: #f0a0a0; border: 1px solid #d9534f; }
+    .msg.ok { background: #1f3a2a; color: #a0f0c0; border: 1px solid #5cb85c; }
+    .msg.info { background: #1f2a3a; color: #a0c8f0; border: 1px solid #5c8bd9; }
+    .pill { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #2a2f3a; }
+    code { background: #0b0d12; padding: 2px 6px; border-radius: 4px; }
+    .muted { color: #8a90a0; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .stat { background: #0f1115; border: 1px solid #2a2f3a; border-radius: 6px; padding: 10px; }
+    .stat .n { font-size: 22px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Catraca</a>
+    <nav>
+      <% if (user && user.role === 'participant') { %>
+        <a href="/">Vitrine</a>
+        <a href="/my-tickets">Meus ingressos</a>
+        <span class="muted"><%= user.name %></span>
+        <form method="post" action="/logout" style="margin:0"><button class="secondary" type="submit">Sair</button></form>
+      <% } else if (user && user.role === 'organizer') { %>
+        <a href="/organizer">Meus eventos</a>
+        <span class="muted"><%= user.name %> (organizador)</span>
+        <form method="post" action="/logout" style="margin:0"><button class="secondary" type="submit">Sair</button></form>
+      <% } else { %>
+        <a href="/">Vitrine</a>
+        <a href="/login">Entrar</a>
+        <a href="/register">Criar conta</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>

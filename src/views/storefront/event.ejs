@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h2><%= event.name %></h2>
+  <p class="muted"><%= formatDateTime(event.starts_at) %> &middot; <%= event.location %></p>
+  <p><strong><%= money(event.price_cents) %></strong></p>
+
+  <% if (flash) { %><div class="msg ok"><%= flash %></div><% } %>
+  <% if (error) { %><div class="msg error"><%= error %></div><% } %>
+
+  <% if (available <= 0) { %>
+    <div class="msg info">Ingressos esgotados</div>
+  <% } else if (!user) { %>
+    <p><a href="/login">Entre</a> como participante para comprar.</p>
+  <% } else if (user.role !== 'participant') { %>
+    <p class="muted">Compra disponivel apenas para participantes.</p>
+  <% } else { %>
+    <form method="post" action="/events/<%= event.id %>/purchase">
+      <label>Numero do cartao (16 digitos)</label>
+      <input name="cardNumber" inputmode="numeric" placeholder="4000000000000001" required />
+      <div style="margin-top:12px"><button type="submit">Comprar ingresso (<%= money(event.price_cents) %>)</button></div>
+      <p class="muted">A compra nasce pendente e confirma em poucos segundos.</p>
+    </form>
+  <% } %>
+</div>
+<p><a href="/">&larr; Voltar a vitrine</a></p>
+<%- include('../partials/footer') %>
